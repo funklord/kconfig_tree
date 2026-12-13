@@ -279,19 +279,11 @@ at all: under `--full`, `prune_suppressed` clearing the suppressed index
 is redundant, because every known option is then in doc and the
 conflict pass removes it anyway.
 
-**The version number is open, and the holder's to settle.** `VERSION`
-says 1.0, set on 2026-09-26 before the workspace's numbering existed.
-Under it (build-and-commit.md, *Version numbers*) 1.0 reads as 1.00, and
-0.00 to 1.00 is a maturity scale on which 1.00 is the holder's to call.
-Two questions follow, neither decided here:
-
-- Whether 1.00 is true of this tool, or whether the holder would have
-  set it lower; a number cannot go back down, so it stays until then.
-- What counts as installing it. The tool is not packaged; it is copied
-  into kernel trees. If taking a copy counts, the next copy taken carries
-  a new number: 1.01, since colour now stays out of pipes and files and
-  honours `NO_COLOR`, which a user would update for; 1.00-001 if the
-  holder judges that too small. Not 1.00, which dpkg reads as 1.0.
+**The version is settled** (holder, 2026-12-13): 1.00 stands, and
+taking a copy into a kernel tree counts as installing it, "for the way
+it is used". So the colour fix made the first build of it, 1.00-001; the
+holder asked not to be picky about the number, since the tool is due an
+overhaul or a merge into Linux (below), either of which renumbers it.
 
 Nothing here reads `VERSION` by its dots or refuses a hyphen: the
 program prints it whole, and the version test compares whole strings.

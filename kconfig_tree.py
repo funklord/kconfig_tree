@@ -2047,7 +2047,7 @@ def collect_stats(node: KNode, stats: dict):
 # This program's version. Duplicated from the VERSION file at the root,
 # because the script is vendored into kernel trees on its own and has no
 # VERSION file to read there; test_kconfig_tree.py holds the two in step.
-KCONFIG_TREE_VERSION = "1.0"
+KCONFIG_TREE_VERSION = "1.00-001"
 COPYRIGHT = "Copyright (C) 2026 Nabeel Sowan <nabeel@vibes.se>"
 
 DEFAULT_DOC = "kconfig_doc.txt"
