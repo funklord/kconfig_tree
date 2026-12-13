@@ -258,6 +258,15 @@ and the gate's own suite; `make hooks` installs the commit-msg hook. `tool/` hol
 copies from `claude-guidelines`, kept in step by its `sync.py`: fix them
 there, not here.
 
+`make screenshots` writes the README's picture,
+`doc/screenshot/after-update.svg`: `tool/screenshot.py` builds an invented
+demo kernel tree, plays a kernel update on it (one option removed, one
+added, one value moved), runs this tree's tool with `--show` under a pty
+and renders the coloured output as SVG. It needs no display, and the same
+source gives the same file byte for byte. The renderer follows
+apt-emerge's `tool/screenshot.py`; this one is the tree's own, not a
+shared copy.
+
 The tool is vendored by copy into the kernel trees that use it. Those
 copies are theirs; this repository is where the tool itself changes.
 

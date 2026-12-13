@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="572" viewBox="0 0 1026 572" role="img">
+<title>kconfig_tree --show after a kernel update: the configuration as a menuconfig-style tree with a rationale comment on each option, a kept stub for a removed option, a notice for a new one, and a warning for a changed value</title>
+<rect width="100%" height="100%" rx="6" fill="#1e1e1e"/>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14">
+<text x="16" y="30" xml:space="preserve"><tspan fill="#23d18b" font-weight="bold">$ </tspan><tspan fill="#d4d4d4" font-weight="bold">python3 kconfig_tree.py --show</tspan></text>
+<text x="16" y="48" xml:space="preserve"><tspan fill="#d4d4d4">Parsing Kconfig hierarchy ...</tspan></text>
+<text x="16" y="66" xml:space="preserve"><tspan fill="#d4d4d4">Loading .config ...</tspan></text>
+<text x="16" y="84" xml:space="preserve"><tspan fill="#d4d4d4">Reading kconfig_doc.txt ...</tspan></text>
+<text x="16" y="102" xml:space="preserve"><tspan fill="#d4d4d4">Reading kconfig_doc_suppressed.txt ...</tspan></text>
+<text x="16" y="120" xml:space="preserve"><tspan fill="#d4d4d4">Doc written -&gt; kconfig_doc.txt</tspan></text>
+<text x="16" y="138" xml:space="preserve"><tspan fill="#d4d4d4">Suppressed updated -&gt; kconfig_doc_suppressed.txt</tspan></text>
+<text x="16" y="156" xml:space="preserve"><tspan fill="#29b8db" font-weight="bold">⚙ Linux Kernel Configuration</tspan></text>
+<text x="16" y="174" xml:space="preserve"><tspan fill="#d4d4d4">├</tspan><tspan fill="#29b8db" font-weight="bold">▶ General setup</tspan></text>
+<text x="16" y="192" xml:space="preserve"><tspan fill="#d4d4d4">│├</tspan><tspan fill="#0dbc79">[*]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">System V IPC</tspan><tspan fill="#666666"> (SYSVIPC)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># systemd and D-Bus need it</tspan></text>
+<text x="16" y="210" xml:space="preserve"><tspan fill="#d4d4d4">│├</tspan><tspan fill="#e5e510">[M]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">Kernel .config support</tspan><tspan fill="#666666"> (IKCONFIG)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># a module: read it on demand</tspan></text>
+<text x="16" y="228" xml:space="preserve"><tspan fill="#d4d4d4">│└</tspan><tspan fill="#11a8cd">[=18]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">Kernel log buffer size (16 =&gt; 64KB, 17 =&gt; 128KB)</tspan><tspan fill="#666666"> (LOG_BUF_SHIFT)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># 128 KiB holds a full boot log on this board</tspan></text>
+<text x="16" y="246" xml:space="preserve"><tspan fill="#d4d4d4">│ </tspan><tspan fill="#bc3fbc"># CONFIG_SYSFS_DEPRECATED # off: udev refuses to start with it</tspan></text>
+<text x="16" y="264" xml:space="preserve"><tspan fill="#d4d4d4">├</tspan><tspan fill="#29b8db" font-weight="bold">▶ Kernel Features</tspan></text>
+<text x="16" y="282" xml:space="preserve"><tspan fill="#d4d4d4">│└</tspan><tspan fill="#d4d4d4" font-weight="bold">◆ Page size</tspan></text>
+<text x="16" y="300" xml:space="preserve"><tspan fill="#d4d4d4">│ ├</tspan><tspan fill="#0dbc79">[*]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">4KB</tspan><tspan fill="#666666"> (ARM64_4K_PAGES)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># 4K: the vendor GPU blob assumes it</tspan></text>
+<text x="16" y="318" xml:space="preserve"><tspan fill="#d4d4d4">│ └</tspan><tspan fill="#666666">[ ]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666">64KB</tspan><tspan fill="#666666"> (ARM64_64K_PAGES)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># fewer TLB misses, but breaks the blob</tspan></text>
+<text x="16" y="336" xml:space="preserve"><tspan fill="#d4d4d4">└</tspan><tspan fill="#0dbc79">[*]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">Networking support</tspan><tspan fill="#666666"> (NET)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666">-&gt;</tspan></text>
+<text x="16" y="354" xml:space="preserve"><tspan fill="#d4d4d4"> ├</tspan><tspan fill="#0dbc79">[*]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">Packet socket</tspan><tspan fill="#666666"> (PACKET)</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#666666"># the DHCP client needs raw sockets</tspan></text>
+<text x="16" y="372" xml:space="preserve"><tspan fill="#d4d4d4"> └</tspan><tspan fill="#0dbc79">[*]</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#d4d4d4" font-weight="bold">Unix domain sockets</tspan><tspan fill="#666666"> (UNIX)</tspan></text>
+<text x="16" y="390" xml:space="preserve"></text>
+<text x="16" y="408" xml:space="preserve"><tspan fill="#d4d4d4">NOTICES:</tspan></text>
+<text x="16" y="426" xml:space="preserve"><tspan fill="#d4d4d4">  + Active option not tracked: CONFIG_SCHED_CLASS_EXT (use --add-new-enabled or --add-new)</tspan></text>
+<text x="16" y="444" xml:space="preserve"></text>
+<text x="16" y="462" xml:space="preserve"><tspan fill="#bc3fbc">WARNINGS</tspan><tspan fill="#d4d4d4"> (2):</tspan></text>
+<text x="16" y="480" xml:space="preserve"><tspan fill="#d4d4d4">  </tspan><tspan fill="#bc3fbc">!</tspan><tspan fill="#d4d4d4"> Symbol CONFIG_SYSFS_DEPRECATED in kconfig_doc.txt not found in Kconfig tree - converted to inline comment</tspan></text>
+<text x="16" y="498" xml:space="preserve"><tspan fill="#d4d4d4">  </tspan><tspan fill="#bc3fbc">!</tspan><tspan fill="#d4d4d4"> Value mismatch for CONFIG_LOG_BUF_SHIFT: file has =17, .config has =18 - using .config value</tspan></text>
+<text x="16" y="516" xml:space="preserve"></text>
+<text x="16" y="534" xml:space="preserve"><tspan fill="#d4d4d4" font-weight="bold">Kconfig</tspan><tspan fill="#d4d4d4">: </tspan><tspan fill="#0dbc79">6</tspan><tspan fill="#d4d4d4"> built-in  </tspan><tspan fill="#e5e510">1</tspan><tspan fill="#d4d4d4"> module  </tspan><tspan fill="#666666">1</tspan><tspan fill="#d4d4d4"> disabled  </tspan><tspan fill="#666666">0</tspan><tspan fill="#d4d4d4"> unset  / 9 total</tspan></text>
+<text x="16" y="552" xml:space="preserve"><tspan fill="#d4d4d4" font-weight="bold">Doc</tspan><tspan fill="#d4d4d4">:     8 tracked  (7 active)  0 suppressed</tspan></text>
+</g>
+</svg>
