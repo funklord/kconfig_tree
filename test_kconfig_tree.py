@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Tests for kconfig_tree.py."""
 
+import os
+import pty
 import re
+import select
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -576,6 +580,89 @@ class FullTest(unittest.TestCase):
 		tree.run("--full")
 		self.assertIn("# CONFIG_GONE # gone why", tree.read("kconfig_doc.txt"))
 		self.assertEqual(tree.read("kconfig_doc_suppressed.txt"), "")
+
+
+def run_under_pty(cwd: Path, args: list[str], env: dict) -> str:
+	"""Run the tool with stdout and stderr on a pty; return what it wrote.
+
+	Bounded twice: the read loop stops at a deadline, and the child is
+	waited for with a timeout and killed if it outlives it.
+	"""
+	master, slave = pty.openpty()
+	proc = subprocess.Popen([sys.executable, str(TOOL), *args], cwd=cwd,
+	                        stdin=subprocess.DEVNULL, stdout=slave,
+	                        stderr=slave, env=env)
+	os.close(slave)
+	chunks = []
+	deadline = time.monotonic() + 60
+	try:
+		while time.monotonic() < deadline:
+			ready, _, _ = select.select([master], [], [], 1)
+			if not ready:
+				if proc.poll() is not None:
+					break
+				continue
+			try:
+				data = os.read(master, 65536)
+			except OSError:
+				break           # EIO: the child closed its end
+			if not data:
+				break
+			chunks.append(data)
+	finally:
+		os.close(master)
+		try:
+			proc.wait(timeout=10)
+		except subprocess.TimeoutExpired:
+			proc.kill()
+			proc.wait()
+	return b"".join(chunks).decode("utf-8", "replace")
+
+
+class ColourTest(unittest.TestCase):
+	# Colour only where it can be seen (harmonization.md, *Terminal
+	# output*). Until 2026-12-13 the tool coloured by default, so
+	# `--show > tree.txt` or a pipe into grep carried escape codes, and
+	# NO_COLOR was not read. The pty case is the positive control: without
+	# it, a tool that never coloured anything would pass the other two.
+	ESC = "\033["
+
+	def env(self, **extra: str) -> dict:
+		env = {k: v for k, v in os.environ.items()
+		       if k not in ("NO_COLOR", "TERM")}
+		env["TERM"] = "xterm"
+		env.update(extra)
+		return env
+
+	def setUp(self) -> None:
+		self.tree = KernelTree(self)
+		self.tree.run("--add-new-enabled")
+
+	def test_pipe_gets_no_colour(self) -> None:
+		result = subprocess.run([sys.executable, str(TOOL), "--show"],
+		                        cwd=self.tree.root, capture_output=True,
+		                        text=True, timeout=60, env=self.env())
+		self.assertEqual(result.returncode, 0, result.stderr)
+		self.assertIn("Alpha one", result.stdout)
+		self.assertNotIn(self.ESC, result.stdout)
+		self.assertNotIn(self.ESC, result.stderr)
+
+	def test_terminal_gets_colour(self) -> None:
+		text = run_under_pty(self.tree.root, ["--show"], self.env())
+		self.assertIn("Alpha one", text)
+		self.assertIn(self.ESC, text)
+
+	def test_no_color_set_gives_none_on_a_terminal(self) -> None:
+		text = run_under_pty(self.tree.root, ["--show"],
+		                     self.env(NO_COLOR="1"))
+		self.assertIn("Alpha one", text)
+		self.assertNotIn(self.ESC, text)
+
+	def test_dumb_terminal_gets_no_colour(self) -> None:
+		text = run_under_pty(self.tree.root, ["--show"],
+		                     self.env(TERM="dumb"))
+		self.assertIn("Alpha one", text)
+		self.assertNotIn(self.ESC, text)
 
 
 class VersionTest(unittest.TestCase):

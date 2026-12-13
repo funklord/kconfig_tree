@@ -79,7 +79,7 @@ carried a comment:
     --show               coloured tree on stdout
     --depth      N       max tree depth (with --show)
     --filter     WORD    subtrees containing WORD (with --show)
-    --no-color           no ANSI colours
+    --no-color           no ANSI colours (default: on a terminal only)
     --ascii              ASCII-only output, no UTF-8 box or glyph characters
     --no-doc             write no files this run
     --version            print the version and copyright, then exit
@@ -96,6 +96,16 @@ deliberately not warned about. With several configs, a value glyph lists
 distinct values only. So when `.config` turns off a value that another
 config still has (`[=8192]` over two columns), the listed value cannot be
 told apart from the other column's.
+
+Colour is used only where it can be seen: on stdout when stdout is a
+terminal, and on stderr when stderr is, never with `NO_COLOR` set to
+anything or `TERM=dumb`, and never with `--no-color` or `--emit-kconfig`.
+Until 2026-12-13 it was on by default, so `--show > tree.txt` or a pipe
+into `grep` carried escape codes, and `NO_COLOR` was not read; the shared
+rule is harmonization.md's *Terminal output: colour only where it can be
+seen*. The two streams are decided apart because the tree and the summary
+often go to different places. No `--color=always` was added: nothing here
+has needed colour in a pipe.
 
 The version is in `VERSION` and again in the script as
 `KCONFIG_TREE_VERSION`, because the script is vendored into kernel trees on

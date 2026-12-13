@@ -84,13 +84,15 @@ OPTIONS
   --show              Show coloured tree on stdout
   --depth      N      Max tree depth (with --show)
   --filter     WORD   Show subtrees containing WORD (with --show)
-  --no-color          Disable ANSI colours
+  --no-color          No ANSI colours; without it, colour is used only on
+                      a terminal, and never with NO_COLOR set or TERM=dumb
   --ascii             ASCII-only output: no UTF-8 box/glyph chars
   --no-doc            Do not write any files this run
   --version           Print the version and copyright, then exit
 """
 
 import argparse
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -99,7 +101,19 @@ from typing import Optional
 
 # -- ANSI colour helpers --------------------------------------------------------
 
-USE_COLOR = True
+# Colour only where it can be seen: on a terminal, never with NO_COLOR set
+# to anything (no-color.org) or TERM=dumb. main() decides per stream, since
+# the tree goes to stdout and the summary to stderr, and either may be a
+# file while the other is a terminal.
+USE_COLOR = False
+
+def colour_wanted(stream) -> bool:
+	if os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb":
+		return False
+	try:
+		return stream.isatty()
+	except (AttributeError, ValueError):
+		return False
 
 def _c(code: str, text: str) -> str:
 	return f"\033[{code}m{text}\033[0m" if USE_COLOR else text
@@ -2072,8 +2086,8 @@ def main():
 	                version=f"kconfig_tree {KCONFIG_TREE_VERSION}\n{COPYRIGHT}")
 	args = ap.parse_args()
 
-	if args.no_color or args.emit_kconfig:
-		USE_COLOR = False
+	colour_allowed = not (args.no_color or args.emit_kconfig)
+	USE_COLOR = colour_allowed and colour_wanted(sys.stdout)
 	if args.ascii:
 		global G, _STRUCT_LEADER
 		G = _ASCII_GLYPHS
@@ -2233,6 +2247,9 @@ def main():
 	if args.show:
 		for ol in show_lines:
 			print(ol.coloured)
+
+	# The tree above went to stdout; everything from here goes to stderr.
+	USE_COLOR = colour_allowed and colour_wanted(sys.stderr)
 
 	all_notices = merger.notices + sup_notices
 	if all_notices:
