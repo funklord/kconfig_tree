@@ -289,3 +289,30 @@ Nothing here reads `VERSION` by its dots or refuses a hyphen: the
 program prints it whole, and the version test compares whole strings.
 Measured 2026-12-13 by running the test against `1.00-001` in a copy,
 which passed, and against a disagreeing pair, which failed.
+
+**Direction: an overhaul, or a merge into Linux** (holder,
+2026-12-13). Neither is started; which one is the holder's. Measured
+the same day, so the choice is made on facts:
+
+- **The parser is the tool's own.** `KconfigParser` walks Kconfig with
+  regular expressions: it follows `source`/`rsource`, substitutes
+  `$(ARCH)` and keeps a `depends on` line as text, but evaluates no
+  expression -- every value comes from `.config`. Linux already has the
+  real parser (`scripts/kconfig`, in C, behind `conf`, `mconf`, `nconf`
+  and the others), and a reviewer there would ask first why a second
+  one is needed. So the overhaul and the merge point the same way: the
+  doc/suppressed file format and the merge rules (*Keys that survive a
+  kernel update*, *Invariants*) are the part worth keeping, and they
+  would sit on the kernel's parser -- as a new `scripts/kconfig`
+  frontend in C, or as Python fed by one -- rather than on this one.
+- **What upstream asks that this tree does not have**: a licence the
+  kernel can take (GPL-2.0, as an SPDX line in each file) -- that is the
+  holder's alone to grant, and blocks a merge until then; a
+  `Signed-off-by` from the author; the kernel's own style for the file
+  (spaces in Python, kernel style in C), which in that tree wins over
+  ours; documentation under `Documentation/kbuild/`; and submission to
+  the list and maintainers `MAINTAINERS` names for KCONFIG. The tool is
+  2,297 lines in one file, standard library only.
+- **What it would replace or overlap**: `scripts/diffconfig`,
+  `make listnewconfig`/`olddefconfig` and `merge_config.sh` -- the README
+  compares them already, which is the cover letter's argument.
